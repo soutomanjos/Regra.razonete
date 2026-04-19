@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regras do Razonete</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; 
+        }
+
+        .main-title {
+            font-size: 3.5vh;
+            font-weight: bold;
+            margin-bottom: 1vh;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.2vh;
+            font-weight: bold;
+            color: #888888;
+            margin-bottom: 1.5vh;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 4vh;
+            width: 100%;
+            margin-bottom: 2vh;
+        }
+
+        .card {
+            height: 38vh; 
+            aspect-ratio: 1 / 1; 
+            border-radius: 10%; 
+            overflow: hidden;
+            box-shadow: 0.5vh 0.5vh 2vh rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            border: none;
+        }
+
+        .header {
+            display: flex;
+            font-weight: bold;
+            font-size: 2vh;
+            text-align: center;
+            height: 16%; 
+        }
+
+        .header > div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            white-space: nowrap;
+        }
+
+        .columns {
+            display: flex;
+            flex: 1;
+        }
+
+        .col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 8%; 
+            position: relative;
+        }
+
+        .col-title {
+            font-size: 1.8vh;
+            margin-bottom: 8%;
+        }
+
+        .sign {
+            font-size: 3vh;
+            font-weight: bold;
+            margin-bottom: 6%;
+        }
+
+        .arrow {
+            width: 4.5vh;
+            height: 8.5vh;
+            fill: currentColor;
+        }
+
+        .blue-text { color: #5b9bd5; }
+        .red-text { color: #ff6b6b; }
+
+        .footer-text {
+            position: absolute;
+            bottom: 7%;
+            width: 100%;
+            text-align: center; 
+            font-size: 1.8vh;
+        }
+
+        /* --- Cores e Divisórias --- */
+        .card.ativo { background-color: #c9e2f5; }
+        .header.ativo-header { background-color: #aed1ef; }
+        .card.ativo .col:first-child { border-right: 0.3vh solid #aed1ef; }
+
+        .card.passivo { background-color: #cce4bc; }
+        .header.passivo-header { background-color: transparent; }
+        .passivo-title-box { flex: 1; background-color: #a6d08c; }
+        .card.passivo .col:first-child { border-right: 0.3vh solid #a6d08c; }
+        .pl-box { background-color: #da84ce; width: 15% !important; border-right: 0.3vh solid #a6d08c; }
+        .pl-box.right { border-right: none; border-left: 0.3vh solid #a6d08c; }
+
+        .card.custo { background-color: #ffcbe0; } 
+        .header.custo-header { background-color: transparent; }
+        .custo-title-box { flex: 1; background-color: #ff9fbe; font-weight: bold; font-size: 1.6vh; } 
+        .card.custo .col:first-child { border-right: 0.3vh solid #ff9fbe; }
+        .orange-box { background-color: #fcb077; flex: 1; font-size: 1.6vh; }
+        .orange-box.right { border: none; border-left: 0.3vh solid #ff9fbe; }
+
+        .card.receita { background-color: #fef4a9; } 
+        .header.receita-header { background-color: transparent; }
+        .yellow-box-side { background-color: #eecf6d; flex: 1; font-size: 1.6vh; border-right: 0.3vh solid #f2da7d; }
+        .yellow-box-side.right { border-right: none; border-left: 0.3vh solid #f2da7d; }
+        .yellow-box-center { flex: 1; background-color: #f2da7d; font-weight: bold; font-size: 1.6vh; }
+        .card.receita .col:first-child { border-right: 0.3vh solid #f2da7d; }
+    </style>
+</head>
+<body>
+
+    <div class="main-title">REGRAS DO RAZONETE</div>
+    <div class="section-title">BALANÇO PATRIMONIAL</div>
+    <div class="row">
+        <div class="card ativo">
+            <div class="header ativo-header"><div>ATIVO</div></div>
+            <div class="columns">
+                <div class="col">
+                    <div class="col-title">DÉBITO</div>
+                    <div class="sign blue-text">(+)</div>
+                    <svg class="arrow blue-text" viewBox="0 0 100 150"><path d="M 50 0 L 100 50 L 76 50 L 76 150 L 24 150 L 24 50 L 0 50 Z"/></svg>
+                    <div class="footer-text">Saldo Devedor</div>
+                </div>
+                <div class="col">
+                    <div class="col-title">CRÉDITO</div>
+                    <div class="sign red-text">(-)</div>
+                    <svg class="arrow red-text" viewBox="0 0 100 150"><path d="M 24 0 L 76 0 L 76 100 L 100 100 L 50 150 L 0 100 L 24 100 Z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="card passivo">
+            <div class="header passivo-header">
+                <div class="pl-box">PL</div>
+                <div class="passivo-title-box">PASSIVO</div>
+                <div class="pl-box right">PL</div>
+            </div>
+            <div class="columns">
+                <div class="col">
+                    <div class="col-title">DÉBITO</div>
+                    <div class="sign red-text">(-)</div>
+                    <svg class="arrow red-text" viewBox="0 0 100 150"><path d="M 24 0 L 76 0 L 76 100 L 100 100 L 50 150 L 0 100 L 24 100 Z"/></svg>
+                </div>
+                <div class="col">
+                    <div class="col-title">CRÉDITO</div>
+                    <div class="sign blue-text">(+)</div>
+                    <svg class="arrow blue-text" viewBox="0 0 100 150"><path d="M 50 0 L 100 50 L 76 50 L 76 150 L 24 150 L 24 50 L 0 50 Z"/></svg>
+                    <div class="footer-text">Saldo Credor</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">DEMONSTRATIVO DE RESULTADO DO EXERCÍCIO</div>
+    <div class="row">
+        <div class="card custo">
+            <div class="header custo-header">
+                <div class="orange-box">CUSTO</div>
+                <div class="custo-title-box">DESPESA</div>
+                <div class="orange-box right">PREJUÍZO</div>
+            </div>
+            <div class="columns">
+                <div class="col">
+                    <div class="col-title">DÉBITO</div>
+                    <div class="sign blue-text">(+)</div>
+                    <svg class="arrow blue-text" viewBox="0 0 100 150"><path d="M 50 0 L 100 50 L 76 50 L 76 150 L 24 150 L 24 50 L 0 50 Z"/></svg>
+                    <div class="footer-text">Saldo Devedor</div>
+                </div>
+                <div class="col">
+                    <div class="col-title">CRÉDITO</div>
+                    <div class="sign red-text">(-)</div>
+                    <svg class="arrow red-text" viewBox="0 0 100 150"><path d="M 24 0 L 76 0 L 76 100 L 100 100 L 50 150 L 0 100 L 24 100 Z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="card receita">
+            <div class="header receita-header">
+                <div class="yellow-box-side">VENDAS</div>
+                <div class="yellow-box-center">RECEITAS</div>
+                <div class="yellow-box-side right">LUCRO</div>
+            </div>
+            <div class="columns">
+                <div class="col">
+                    <div class="col-title">DÉBITO</div>
+                    <div class="sign red-text">(-)</div>
+                    <svg class="arrow red-text" viewBox="0 0 100 150"><path d="M 24 0 L 76 0 L 76 100 L 100 100 L 50 150 L 0 100 L 24 100 Z"/></svg>
+                </div>
+                <div class="col">
+                    <div class="col-title">CRÉDITO</div>
+                    <div class="sign blue-text">(+)</div>
+                    <svg class="arrow blue-text" viewBox="0 0 100 150"><path d="M 50 0 L 100 50 L 76 50 L 76 150 L 24 150 L 24 50 L 0 50 Z"/></svg>
+                    <div class="footer-text">Saldo Credor</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
